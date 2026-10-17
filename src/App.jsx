@@ -5,6 +5,7 @@ import Skills from "./components/Skills";
 import Projects from "./components/Projects";
 import Contact from "./components/Contact";
 import Footer from "./components/Footer";
+import LearningJourney from "./components/LearningJourney";
 function App(){
   return(
     <main className="bg-slate-950 min-h-screen">
@@ -13,6 +14,7 @@ function App(){
       <About/>
       <Skills/>
       <Projects/>
+      <LearningJourney/>
       <Contact/>
       <Footer/>
     </main>

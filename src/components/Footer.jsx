@@ -1,65 +1,89 @@
-import{
-    FaEnvelope,
-    FaGithub,
-    FaLinkedin,
-}from "react-icons/fa";
+import {
+  FaEnvelope,
+  FaGithub,
+  FaLinkedin,
+} from "react-icons/fa";
+
 function Footer() {
+  const currentYear = new Date().getFullYear();
+
+  const socialLinks = [
+    {
+      label: "GitHub",
+      href: "https://github.com/Itzgabrael",
+      icon: <FaGithub aria-hidden="true" />,
+      external: true,
+    },
+    {
+      label: "Email",
+      href: "mailto:ayeolamayowa8@gmail.com",
+      icon: <FaEnvelope aria-hidden="true" />,
+      external: false,
+    },
+    {
+      label: "LinkedIn",
+      href: "https://www.linkedin.com/in/ayeola-mayowa-68a365216",
+      icon: <FaLinkedin aria-hidden="true" />,
+      external: true,
+    },
+  ];
+
   return (
-    <footer className="bg-slate-950 bg-grid text-white px-10 py-8">
+    <footer className="border-t border-cyan-400/15 bg-slate-950 px-6 py-10 text-white sm:px-8">
+      <div className="mx-auto max-w-7xl">
+        {/* Main Footer Content */}
+        <div className="flex flex-col items-center justify-between gap-8 text-center md:flex-row md:text-left">
+          {/* Brand */}
+          <div>
+            <a
+              href="#home"
+              className="text-2xl font-bold tracking-wide transition-colors hover:text-cyan-300 focus-visible:outline-2 focus-visible:outline-cyan-400 focus-visible:outline-offset-4"
+            >
+              Ayeola<span className="text-cyan-400">.</span>
+            </a>
 
-      <div className="flex flex-col md:flex-row justify-between items-center gap-4">
+            <p className="mt-2 text-sm text-slate-400">
+              Software Developer
+            </p>
+          </div>
 
-        <h2 className="text-2xl font-bold text-cyan-300">
-         Ayeola Gabriel
-        </h2>
-
-        <p className="text-gray-400 text-center">
-          Frontend developer learning, building, and growing every day.
-        </p>
-
-       
-            <p className="mb-4 flex items-center gap-3">
-             <FaGithub className="text-cyan-400"></FaGithub>
-          <a
-            href="https://github.com/Itzgabrael"
-            target="_blank"
-            rel="noreferrer"
-            className="text-gray-400 hover:text-cyan-300 transition"
-          >
-            GitHub
-          </a>
-          </p>
-          <p className="mb-4 flex items-center gap-3">
-           <FaEnvelope className="text-cyan-400"></FaEnvelope>
-          <a
-            href="mailto:ayeolamayowa8@gmail.com"
-            className="text-gray-400 hover:text-cyan-300 transition"
-          >
-            Email
-          </a>
-          </p>
-          <p className="mb-4 flex items-center gap-3">
-          <FaLinkedin className="text-cyan-400"></FaLinkedin>
-          <a 
-          href="https://www.linkedin.com/in/ayeola-mayowa-68a365216"
-          target="_blank"
-          rel="noreferrer"
-          className="text-gray-400 hover:text-cyan-300 transition">
-            LinkedIn
-          </a>
+          {/* Description */}
+          <p className="max-w-sm leading-7 text-slate-400">
+            Building, learning, and growing through practical software
+            development.
           </p>
 
+          {/* Social Links */}
+          <nav aria-label="Footer links">
+            <ul className="flex flex-wrap items-center justify-center gap-5">
+              {socialLinks.map((link) => (
+                <li key={link.label}>
+                  <a
+                    href={link.href}
+                    {...(link.external
+                      ? {
+                          target: "_blank",
+                          rel: "noopener noreferrer",
+                        }
+                      : {})}
+                    className="inline-flex items-center gap-2 text-slate-400 transition-colors hover:text-cyan-300 focus-visible:outline-2 focus-visible:outline-cyan-400 focus-visible:outline-offset-4"
+                  >
+                    <span className="text-lg">{link.icon}</span>
+                    <span>{link.label}</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        </div>
 
+        {/* Copyright */}
+        <div className="mt-8 border-t border-slate-800 pt-6 text-center">
+          <p className="text-sm text-slate-500">
+            &copy; {currentYear} Ayeola Gabriel. All rights reserved.
+          </p>
+        </div>
       </div>
-
-      <div className="border-t border-gray-700 mt-6 pt-5 text-center">
-
-        <p className="text-gray-500 text-sm">
-          &copy; 2026 Gabriel. All rights reserved.
-        </p>
-
-      </div>
-
     </footer>
   );
 }

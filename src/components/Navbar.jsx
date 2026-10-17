@@ -1,45 +1,80 @@
+
 import { useState } from "react";
 import { FaBars, FaTimes } from "react-icons/fa";
 
 function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
 
+  const navLinks = [
+    { label: "Home", href: "#home" },
+    { label: "About", href: "#about" },
+    { label: "Skills", href: "#skills" },
+    { label: "Projects", href: "#projects" },
+    { label: "Contact", href: "#contact" },
+  ];
+
   return (
-    <nav className="fixed top-0 left-0 w-full z-50 flex flex-wrap justify-between items-center px-10 py-6 bg-slate-950 text-white bg-grid">
+    <nav
+      aria-label="Main navigation"
+      className="fixed inset-x-0 top-0 z-50 flex flex-wrap items-center justify-between gap-y-3 border-b border-cyan-400/15 bg-slate-950/95 px-6 py-4 text-white shadow-lg shadow-slate-950/20 backdrop-blur-md bg-grid md:px-10 md:py-5"
+    >
+      {/* Brand */}
+      <a
+        href="#home"
+        className="text-2xl font-bold tracking-wide text-blue-500 transition-colors duration-200 hover:text-cyan-400 md:text-3xl"
+      >
+        Ayeola<span className="text-cyan-400">.</span>
+      </a>
 
-      <h1 className="text-3xl font-bold text-blue-600">
-        Ayeola
-      </h1>
-
-      {/* Desktop Menu */}
-      <ul className="hidden md:flex gap-8 font-medium">
-        <li> <a href="#home" className="hover:text-cyan-400 cursor-pointer">Home</a></li>
-        <li> <a href="#about" className="hover:text-cyan-400 cursor-pointer">About</a></li>
-        <li> <a href="#skills" className="hover:text-cyan-400 cursor-pointer">Skills</a></li>
-        <li> <a href="#projects" className="hover:text-cyan-400 cursor-pointer">Projects</a></li>
-        <li> <a href="#contact" className="hover:text-cyan-400 cursor-pointer">Contact</a></li>
+      {/* Desktop Navigation */}
+      <ul className="hidden items-center gap-8 font-medium md:flex">
+        {navLinks.map((link) => (
+          <li key={link.href}>
+            <a
+              href={link.href}
+              className="text-slate-300 transition-colors duration-200 hover:text-cyan-400"
+            >
+              {link.label}
+            </a>
+          </li>
+        ))}
       </ul>
 
       {/* Mobile Menu Button */}
       <button
-        className="md:hidden text-2xl text-cyan-400"
-        onClick={() => setMenuOpen(!menuOpen)}
+        type="button"
+        className="rounded-md p-2 text-2xl text-cyan-400 transition-colors duration-200 hover:bg-slate-800 hover:text-white md:hidden"
+        onClick={() => setMenuOpen((previous) => !previous)}
+        aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
+        aria-expanded={menuOpen}
+        aria-controls="mobile-navigation"
       >
-        {menuOpen ? <FaTimes /> : <FaBars />}
+        {menuOpen ? (
+          <FaTimes aria-hidden="true" />
+        ) : (
+          <FaBars aria-hidden="true" />
+        )}
       </button>
 
-      {/* Mobile Menu */}
-      {menuOpen && (
-        <ul className="w-full flex flex-cols items-center gap-6 mt-6 md-hidden">
-          <li> <a href="#home" onClick={()=>setMenuOpen(false)} className="hover:text-cyan-400 cursor-pointer">Home</a></li>
-          <li> <a href="#about" onClick={()=>setMenuOpen(false)} className="hover:text-cyan-400 cursor-pointer">About</a></li>
-          <li> <a href="#skills" onClick={()=>setMenuOpen(false)} className="hover:text-cyan-400 cursor-pointer">Skills</a></li>
-          <li> <a href="#projects" onClick={()=>setMenuOpen(false)} className="hover:text-cyan-400 cursor-pointer">Projects</a></li>
-          <li> <a href="#contact" onClick={()=>setMenuOpen(false)} className="hover:text-cyan-400 cursor-pointer">Contact</a></li>
-        </ul>
-      )}
-
+      {/* Mobile Navigation */}
+      <ul
+        id="mobile-navigation"
+        className={`${menuOpen ? "flex" : "hidden"} w-full flex-col items-center gap-5 border-t border-slate-700/70 pt-5 md:hidden`}
+      >
+        {navLinks.map((link) => (
+          <li key={link.href}>
+            <a
+              href={link.href}
+              onClick={() => setMenuOpen(false)}
+              className="block py-1 font-medium text-slate-300 transition-colors duration-200 hover:text-cyan-400"
+            >
+              {link.label}
+            </a>
+          </li>
+        ))}
+      </ul>
     </nav>
   );
 }
+
 export default Navbar;
