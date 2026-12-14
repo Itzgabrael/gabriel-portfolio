@@ -1,4 +1,5 @@
 import recipesImage from "../assets/recipes.png";
+import expenseTrackerImage from "../assets/expense-tracker.png";
 const projects = [
   {
     name: "Just Recipes",
@@ -18,6 +19,14 @@ const projects = [
     live: "null",
     github: "null",
   },
+  {
+    name: "Expense Tracker",
+    description: "A responsive personal finance dashboard that allows users to track their income, expenses, and budgets, while providing interactive visualizations, transaction filtering, and persistence of data using local storage.",
+    tech: ["React", "JavaScript", "Vite", "Tailwind CSS", "Recharts", "Lucidchart"],
+    image: expenseTrackerImage,
+    live: "https://expense-tracker230.netlify.app/",
+    github: "https://github.com/Itzgabrael/expense-tracker",
+  }
 ];
 
 export default projects;
